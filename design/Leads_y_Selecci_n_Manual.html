@@ -1,0 +1,644 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leads y Selección Manual — Cacique Outreach</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="44d9addb0e65e012===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#171717',
+        'on-primary': '#FFFFFF',
+        'secondary': '#F0F0F0',
+        'on-secondary': '#171717',
+        'background': '#F7F7F7',
+        'on-background': '#171717',
+        'surface': '#FFFFFF',
+        'on-surface': '#171717',
+        'surface-subtle': '#F0F0F0',
+        'on-surface-subtle': '#171717',
+        'on-surface-muted': '#6C6C6C',
+        'outline': '#EAEAEA',
+        'outline-strong': '#D4D4D4',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#410002',
+        'info': '#1E40AF',
+        'on-info': '#FFFFFF',
+        'info-container': '#DBEAFE',
+        'on-info-container': '#1E3A8A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-screen flex">
+    <!-- Sidebar (Identical shell) -->
+    <aside class="w-64 shrink-0 bg-surface border-r border-outline min-h-screen flex flex-col justify-between">
+      <div class="p-gutter-lg flex flex-col gap-gutter-xl">
+        <div class="flex items-center justify-between px-gutter-sm py-gutter-xs">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-7 h-7 rounded bg-primary text-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">bolt</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface leading-none">Cacique Outreach</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Prospección B2B</span>
+            </div>
+          </div>
+        </div>
+
+        <nav aria-label="Navegación principal" class="flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="px-gutter-sm font-label text-label-sm text-on-surface-muted uppercase tracking-wider">General</span>
+            <a href="../dashboard/Dashboard.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-muted hover:bg-surface-subtle/60 hover:text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">space_dashboard</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Dashboard</span>
+            </a>
+            <a href="../leads/Leads.html" aria-current="page" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded bg-surface-subtle text-on-surface font-medium">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">group</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Leads</span>
+              </span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-on-surface">148</span>
+            </a>
+            <a href="#nichos" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-muted hover:bg-surface-subtle/60 hover:text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">category</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Nichos y avatares</span>
+            </a>
+            <a href="../campaigns-wizard/CampanasAsistente.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-muted hover:bg-surface-subtle/60 hover:text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">campaign</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Campañas</span>
+            </a>
+            <a href="#bandeja" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded text-on-surface-muted hover:bg-surface-subtle/60 hover:text-on-surface transition-colors duration-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">inbox</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Bandeja de entrada</span>
+              </span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums px-gutter-xs rounded-full bg-surface-subtle text-on-surface">0</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="px-gutter-sm font-label text-label-sm text-on-surface-muted uppercase tracking-wider">Comercial</span>
+            <a href="#servicios" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-muted hover:bg-surface-subtle/60 hover:text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">inventory_2</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Servicios y ofertas</span>
+            </a>
+            <a href="#secuencias" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-muted hover:bg-surface-subtle/60 hover:text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_tree</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Secuencias</span>
+            </a>
+            <a href="#plantillas" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-muted hover:bg-surface-subtle/60 hover:text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">drafts</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Plantillas</span>
+            </a>
+            <a href="#crm" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-muted hover:bg-surface-subtle/60 hover:text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">view_kanban</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">CRM</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="px-gutter-sm font-label text-label-sm text-on-surface-muted uppercase tracking-wider">Análisis</span>
+            <a href="#analiticas" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-muted hover:bg-surface-subtle/60 hover:text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">monitoring</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Analíticas</span>
+            </a>
+            <a href="#entregabilidad" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-muted hover:bg-surface-subtle/60 hover:text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified_user</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Entregabilidad</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="px-gutter-sm font-label text-label-sm text-on-surface-muted uppercase tracking-wider">Configuración</span>
+            <a href="#buzones" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-muted hover:bg-surface-subtle/60 hover:text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">mail</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Buzones</span>
+            </a>
+            <a href="#integraciones" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-muted hover:bg-surface-subtle/60 hover:text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">extension</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Integraciones</span>
+            </a>
+            <a href="#ajustes" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-muted hover:bg-surface-subtle/60 hover:text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Ajustes</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="p-gutter-lg border-t border-outline flex items-center gap-gutter-sm">
+        <div class="w-8 h-8 rounded-full bg-surface-subtle border border-outline flex items-center justify-center">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">CS</span>
+        </div>
+        <div class="flex flex-col">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Cacique Software</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Operación comercial</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-20 bg-surface/85 backdrop-blur-md border-b border-outline px-gutter-xl py-gutter-lg flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Leads</h1>
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-surface-subtle text-on-surface border border-outline">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Datos de demostración</span>
+          </span>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <button id="openCsvModalBtn" type="button" class="inline-flex items-center justify-center gap-gutter-sm bg-surface text-on-surface px-gutter-lg py-gutter-sm rounded border border-outline-strong hover:bg-surface-subtle transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Importar CSV</span>
+          </button>
+          <a href="../campaigns-wizard/CampanasAsistente.html" class="inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary px-gutter-lg py-gutter-sm rounded border border-primary hover:opacity-90 transition-opacity duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Nueva campaña</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="p-gutter-xl pb-24 flex flex-col gap-gutter-lg max-w-7xl w-full mx-auto">
+        <!-- Tabs & Filters -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+            <div role="tablist" aria-label="Vistas de leads" class="inline-flex items-center p-gutter-xs bg-surface-subtle rounded border border-outline gap-gutter-xs">
+              <button role="tab" aria-selected="true" class="px-gutter-md py-gutter-xs rounded-sm bg-surface text-on-surface shadow-sm">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Todos los leads</span>
+              </button>
+              <button role="tab" aria-selected="false" class="px-gutter-md py-gutter-xs rounded-sm text-on-surface-muted hover:text-on-surface">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Listas</span>
+              </button>
+              <button role="tab" aria-selected="false" class="px-gutter-md py-gutter-xs rounded-sm text-on-surface-muted hover:text-on-surface">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Supresión</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <div class="relative">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+              <input id="leadSearch" type="search" placeholder="Buscar empresa, contacto o email..." class="pl-9 pr-3 py-gutter-xs rounded border border-outline-strong bg-surface text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-primary w-64">
+            </div>
+            <select id="nicheFilter" aria-label="Filtrar por nicho" class="py-gutter-xs pl-3 pr-8 rounded border border-outline-strong bg-surface text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+              <option value="all">Todos los nichos</option>
+              <option value="Inmobiliarias">Inmobiliarias</option>
+              <option value="Clínicas privadas">Clínicas privadas</option>
+              <option value="Constructoras">Constructoras</option>
+              <option value="Agencias">Agencias</option>
+              <option value="Servicios industriales">Servicios industriales</option>
+            </select>
+            <button id="selectFilteredBtn" type="button" class="inline-flex items-center justify-center gap-gutter-xs bg-surface text-on-surface px-gutter-md py-gutter-xs rounded border border-outline-strong hover:bg-surface-subtle transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Seleccionar filtrados</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Selectable Table -->
+        <div data-component-id="table-selectable" data-component-type="table" data-component-variant="selectable" class="bg-surface border border-outline rounded-lg overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-background border-b border-outline">
+                <tr>
+                  <th scope="col" class="w-10 px-gutter-lg py-gutter-md">
+                    <input id="selectAllCheckbox" type="checkbox" aria-label="Seleccionar todos los contactos visibles" class="rounded-sm border-outline-strong text-primary focus:ring-primary">
+                  </th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase tracking-wider">Empresa</span>
+                  </th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase tracking-wider">Contacto y cargo</span>
+                  </th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase tracking-wider">Email y verificación</span>
+                  </th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase tracking-wider">Nicho / Avatar</span>
+                  </th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase tracking-wider">Ubicación</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="leadsTableBody" class="divide-y divide-outline">
+                <tr data-niche="Inmobiliarias" aria-selected="true" class="bg-surface-subtle/60 hover:bg-surface-subtle transition-colors duration-state-change">
+                  <td class="px-gutter-lg py-gutter-md"><input type="checkbox" checked class="lead-checkbox rounded-sm border-outline-strong text-primary focus:ring-primary" aria-label="Seleccionar Horizonte Propiedades"></td>
+                  <td class="px-gutter-lg py-gutter-md">
+                    <div class="flex flex-col">
+                      <span data-design-text-token="body-md" class="font-body text-body-md font-medium text-on-surface">Horizonte Propiedades</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">horizontebienes.example</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md">
+                    <div class="flex flex-col">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Valeria Mendoza</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Directora Comercial</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md">
+                    <div class="flex flex-col gap-gutter-xs items-start">
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">valeria@horizontebienes.example</span>
+                      <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container">
+                        <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Válido (MX)</span>
+                      </span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md">
+                    <div class="flex flex-col">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Inmobiliarias</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Agencia mediana</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Monterrey, MX</span>
+                  </td>
+                </tr>
+
+                <tr data-niche="Clínicas privadas" aria-selected="true" class="bg-surface-subtle/60 hover:bg-surface-subtle transition-colors duration-state-change">
+                  <td class="px-gutter-lg py-gutter-md"><input type="checkbox" checked class="lead-checkbox rounded-sm border-outline-strong text-primary focus:ring-primary" aria-label="Seleccionar Clínica Dental Valle"></td>
+                  <td class="px-gutter-lg py-gutter-md">
+                    <div class="flex flex-col">
+                      <span data-design-text-token="body-md" class="font-body text-body-md font-medium text-on-surface">Clínica Dental Valle</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">dentalvalle.example</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md">
+                    <div class="flex flex-col">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Dra. Lucía Paredes</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Socia Fundadora</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md">
+                    <div class="flex flex-col gap-gutter-xs items-start">
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">direccion@dentalvalle.example</span>
+                      <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container">
+                        <span class="w-1.5 h-1.5 rounded-full bg-warning" aria-hidden="true"></span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Role-based</span>
+                      </span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md">
+                    <div class="flex flex-col">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Clínicas privadas</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Agenda manual</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Bogotá, CO</span>
+                  </td>
+                </tr>
+
+                <tr data-niche="Constructoras" aria-selected="true" class="bg-surface-subtle/60 hover:bg-surface-subtle transition-colors duration-state-change">
+                  <td class="px-gutter-lg py-gutter-md"><input type="checkbox" checked class="lead-checkbox rounded-sm border-outline-strong text-primary focus:ring-primary" aria-label="Seleccionar Estudio Norte Arquitectura"></td>
+                  <td class="px-gutter-lg py-gutter-md">
+                    <div class="flex flex-col">
+                      <span data-design-text-token="body-md" class="font-body text-body-md font-medium text-on-surface">Estudio Norte Arquitectura</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">estudionorte.example</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md">
+                    <div class="flex flex-col">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Martín Salgado</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Director de Proyectos</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md">
+                    <div class="flex flex-col gap-gutter-xs items-start">
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">msalgado@estudionorte.example</span>
+                      <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container">
+                        <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Válido (MX)</span>
+                      </span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md">
+                    <div class="flex flex-col">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Constructoras</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Estudio residencial</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Córdoba, AR</span>
+                  </td>
+                </tr>
+
+                <tr data-niche="Agencias" aria-selected="false" class="hover:bg-surface-subtle/40 transition-colors duration-state-change">
+                  <td class="px-gutter-lg py-gutter-md"><input type="checkbox" class="lead-checkbox rounded-sm border-outline-strong text-primary focus:ring-primary" aria-label="Seleccionar Pulso Creativo"></td>
+                  <td class="px-gutter-lg py-gutter-md">
+                    <div class="flex flex-col">
+                      <span data-design-text-token="body-md" class="font-body text-body-md font-medium text-on-surface">Pulso Creativo</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">pulsocreativo.example</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md">
+                    <div class="flex flex-col">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Andrés Navarro</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">CEO</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md">
+                    <div class="flex flex-col gap-gutter-xs items-start">
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">andres@pulsocreativo.example</span>
+                      <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container">
+                        <span class="w-1.5 h-1.5 rounded-full bg-warning" aria-hidden="true"></span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Catch-all</span>
+                      </span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md">
+                    <div class="flex flex-col">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Agencias</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Sin área técnica</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Madrid, ES</span>
+                  </td>
+                </tr>
+
+                <tr data-niche="Servicios industriales" aria-selected="false" class="hover:bg-surface-subtle/40 transition-colors duration-state-change">
+                  <td class="px-gutter-lg py-gutter-md"><input type="checkbox" class="lead-checkbox rounded-sm border-outline-strong text-primary focus:ring-primary" aria-label="Seleccionar Logística Austral"></td>
+                  <td class="px-gutter-lg py-gutter-md">
+                    <div class="flex flex-col">
+                      <span data-design-text-token="body-md" class="font-body text-body-md font-medium text-on-surface">Logística Austral</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">logisticaaustral.example</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md">
+                    <div class="flex flex-col">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Camila Rojas</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Gerente de Operaciones</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md">
+                    <div class="flex flex-col gap-gutter-xs items-start">
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">crojas@logisticaaustral.example</span>
+                      <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-error-container text-on-error-container">
+                        <span class="w-1.5 h-1.5 rounded-full bg-error" aria-hidden="true"></span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">En supresión</span>
+                      </span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md">
+                    <div class="flex flex-col">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Servicios industriales</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Flota y rutas</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Santiago, CL</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="px-gutter-lg py-gutter-md bg-background border-t border-outline flex items-center justify-between">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">Mostrando 5 de 148 leads de demostración · La selección se conserva entre páginas y filtros</span>
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" class="px-gutter-md py-gutter-xs rounded border border-outline bg-surface text-on-surface-muted hover:text-on-surface">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Anterior</span>
+              </button>
+              <button type="button" class="px-gutter-md py-gutter-xs rounded border border-outline bg-surface text-on-surface hover:bg-surface-subtle">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Siguiente</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Floating Multi-Select Action Bar -->
+    <div id="selectionBar" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-30 bg-primary text-on-primary rounded-full px-gutter-xl py-gutter-md shadow-lg flex items-center gap-gutter-lg">
+      <span id="selectionCount" data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">3 contactos seleccionados</span>
+      <div class="h-4 w-px bg-on-primary/20" aria-hidden="true"></div>
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../campaigns-wizard/CampanasAsistente.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface text-on-surface hover:opacity-90 transition-opacity duration-state-change">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">campaign</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Crear campaña</span>
+        </a>
+        <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-on-primary/10 text-on-primary hover:bg-on-primary/20 transition-colors duration-state-change">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Añadir a lista</span>
+        </button>
+        <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-on-primary/10 text-on-primary hover:bg-on-primary/20 transition-colors duration-state-change">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Exportar selección</span>
+        </button>
+        <button id="clearSelectionBtn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full text-on-primary/80 hover:text-on-primary transition-colors duration-state-change">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Quitar selección</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- CSV Import Wizard Modal -->
+    <div id="csvModal" hidden class="fixed inset-0 z-40 bg-primary/40 backdrop-blur-sm flex items-center justify-center p-gutter-xl">
+      <div role="dialog" aria-modal="true" aria-labelledby="csvModalTitle" class="bg-surface border border-outline rounded-xl max-w-2xl w-full p-gutter-xl shadow-xl flex flex-col gap-gutter-lg">
+        <header class="flex items-center justify-between border-b border-outline pb-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 id="csvModalTitle" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Asistente de importación CSV</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Mapea tus columnas manualmente; no se exige una plantilla única.</p>
+          </div>
+          <button id="closeCsvModalBtn" type="button" aria-label="Cerrar asistente CSV" class="w-8 h-8 rounded border border-outline flex items-center justify-center text-on-surface-muted hover:text-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </header>
+
+        <div class="flex flex-col gap-gutter-md">
+          <div class="grid grid-cols-2 gap-gutter-md bg-background p-gutter-md rounded border border-outline">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase">Columna detectada en CSV</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase">Campo en Cacique Outreach</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface py-gutter-xs">email</span>
+            <select aria-label="Mapear columna email" class="rounded border border-outline-strong bg-surface text-body-sm text-on-surface py-gutter-xs"><option selected>Email</option><option>Email secundario</option></select>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface py-gutter-xs">company</span>
+            <select aria-label="Mapear columna company" class="rounded border border-outline-strong bg-surface text-body-sm text-on-surface py-gutter-xs"><option selected>Empresa</option><option>Observaciones</option></select>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface py-gutter-xs">first_name</span>
+            <select aria-label="Mapear columna first_name" class="rounded border border-outline-strong bg-surface text-body-sm text-on-surface py-gutter-xs"><option selected>Nombre</option><option>Cargo</option></select>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface py-gutter-xs">city</span>
+            <select aria-label="Mapear columna city" class="rounded border border-outline-strong bg-surface text-body-sm text-on-surface py-gutter-xs"><option selected>Ciudad</option><option>País</option></select>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+            Detección automática de duplicados y validación sintáctica/MX antes de confirmar.
+          </p>
+        </div>
+
+        <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-md border-t border-outline">
+          <button id="cancelCsvModalBtn" type="button" class="px-gutter-lg py-gutter-sm rounded border border-outline-strong bg-surface text-on-surface hover:bg-surface-subtle">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Cancelar</span>
+          </button>
+          <button id="confirmCsvModalBtn" type="button" class="px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:opacity-90">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Confirmar importación</span>
+          </button>
+        </footer>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const checkboxes = Array.from(document.querySelectorAll('.lead-checkbox'));
+      const selectionBar = document.getElementById('selectionBar');
+      const selectionCount = document.getElementById('selectionCount');
+      const clearBtn = document.getElementById('clearSelectionBtn');
+      const selectAll = document.getElementById('selectAllCheckbox');
+      const nicheFilter = document.getElementById('nicheFilter');
+      const selectFilteredBtn = document.getElementById('selectFilteredBtn');
+      const rows = Array.from(document.querySelectorAll('#leadsTableBody tr'));
+
+      function updateSelectionUI() {
+        const checked = checkboxes.filter(cb => cb.checked);
+        const count = checked.length;
+        if (count === 0) {
+          selectionBar.setAttribute('hidden', '');
+        } else {
+          selectionBar.removeAttribute('hidden');
+          selectionCount.textContent = count === 1 ? '1 contacto seleccionado' : count + ' contactos seleccionados';
+        }
+        rows.forEach(row => {
+          const cb = row.querySelector('.lead-checkbox');
+          if (cb && cb.checked) {
+            row.setAttribute('aria-selected', 'true');
+            row.classList.add('bg-surface-subtle/60');
+          } else {
+            row.setAttribute('aria-selected', 'false');
+            row.classList.remove('bg-surface-subtle/60');
+          }
+        });
+      }
+
+      checkboxes.forEach(cb => cb.addEventListener('change', updateSelectionUI));
+      if (clearBtn) {
+        clearBtn.addEventListener('click', () => {
+          checkboxes.forEach(cb => { cb.checked = false; });
+          if (selectAll) selectAll.checked = false;
+          updateSelectionUI();
+        });
+      }
+      if (selectAll) {
+        selectAll.addEventListener('change', () => {
+          rows.forEach(row => {
+            if (!row.hasAttribute('hidden')) {
+              const cb = row.querySelector('.lead-checkbox');
+              if (cb) cb.checked = selectAll.checked;
+            }
+          });
+          updateSelectionUI();
+        });
+      }
+      if (nicheFilter) {
+        nicheFilter.addEventListener('change', () => {
+          const val = nicheFilter.value;
+          rows.forEach(row => {
+            if (val === 'all' || row.dataset.niche === val) {
+              row.removeAttribute('hidden');
+            } else {
+              row.setAttribute('hidden', '');
+            }
+          });
+        });
+      }
+      if (selectFilteredBtn) {
+        selectFilteredBtn.addEventListener('click', () => {
+          rows.forEach(row => {
+            if (!row.hasAttribute('hidden')) {
+              const cb = row.querySelector('.lead-checkbox');
+              if (cb) cb.checked = true;
+            }
+          });
+          updateSelectionUI();
+        });
+      }
+
+      const csvModal = document.getElementById('csvModal');
+      const openCsvBtn = document.getElementById('openCsvModalBtn');
+      const closeCsvBtns = [
+        document.getElementById('closeCsvModalBtn'),
+        document.getElementById('cancelCsvModalBtn'),
+        document.getElementById('confirmCsvModalBtn')
+      ];
+      if (openCsvBtn && csvModal) {
+        openCsvBtn.addEventListener('click', () => csvModal.removeAttribute('hidden'));
+      }
+      closeCsvBtns.forEach(btn => {
+        if (btn && csvModal) btn.addEventListener('click', () => csvModal.setAttribute('hidden', ''));
+      });
+    })();
+  </script>
+
+
+</body></html>

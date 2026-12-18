@@ -1,0 +1,305 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buzones e Integraciones — Cacique Outreach</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="44d9addb0e65e012===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#171717',
+        'on-primary': '#FFFFFF',
+        'secondary': '#F0F0F0',
+        'on-secondary': '#171717',
+        'background': '#F7F7F7',
+        'on-background': '#171717',
+        'surface': '#FFFFFF',
+        'on-surface': '#171717',
+        'surface-subtle': '#F0F0F0',
+        'on-surface-subtle': '#171717',
+        'on-surface-muted': '#6C6C6C',
+        'outline': '#EAEAEA',
+        'outline-strong': '#D4D4D4',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#410002',
+        'info': '#1E40AF',
+        'on-info': '#FFFFFF',
+        'info-container': '#DBEAFE',
+        'on-info-container': '#1E3A8A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-screen flex">
+    <!-- Sidebar (Identical shell) -->
+    <aside class="w-64 shrink-0 bg-surface border-r border-outline min-h-screen flex flex-col justify-between">
+      <div class="p-gutter-lg flex flex-col gap-gutter-xl">
+        <div class="flex items-center justify-between px-gutter-sm py-gutter-xs">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-7 h-7 rounded bg-primary text-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">bolt</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface leading-none">Cacique Outreach</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Prospección B2B</span>
+            </div>
+          </div>
+        </div>
+
+        <nav aria-label="Navegación principal" class="flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="px-gutter-sm font-label text-label-sm text-on-surface-muted uppercase tracking-wider">General</span>
+            <a href="../dashboard/Dashboard.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-muted hover:bg-surface-subtle/60 hover:text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">space_dashboard</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Dashboard</span>
+            </a>
+            <a href="../leads/Leads.html" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded text-on-surface-muted hover:bg-surface-subtle/60 hover:text-on-surface transition-colors duration-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">group</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Leads</span>
+              </span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-on-surface-muted">148</span>
+            </a>
+            <a href="../niches/NichosAvatares.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-muted hover:bg-surface-subtle/60 hover:text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">category</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Nichos y avatares</span>
+            </a>
+            <a href="../campaigns-wizard/CampanasAsistente.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-muted hover:bg-surface-subtle/60 hover:text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">campaign</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Campañas</span>
+            </a>
+            <a href="../inbox/BandejaEntrada.html" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded text-on-surface-muted hover:bg-surface-subtle/60 hover:text-on-surface transition-colors duration-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">inbox</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Bandeja de entrada</span>
+              </span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums px-gutter-xs rounded-full bg-surface-subtle text-on-surface">3</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="px-gutter-sm font-label text-label-sm text-on-surface-muted uppercase tracking-wider">Comercial</span>
+            <a href="../services/ServiciosOfertas.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-muted hover:bg-surface-subtle/60 hover:text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">inventory_2</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Servicios y ofertas</span>
+            </a>
+            <a href="#secuencias" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-muted hover:bg-surface-subtle/60 hover:text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_tree</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Secuencias</span>
+            </a>
+            <a href="#plantillas" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-muted hover:bg-surface-subtle/60 hover:text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">drafts</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Plantillas</span>
+            </a>
+            <a href="../crm/CrmKanban.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-muted hover:bg-surface-subtle/60 hover:text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">view_kanban</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">CRM</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="px-gutter-sm font-label text-label-sm text-on-surface-muted uppercase tracking-wider">Análisis</span>
+            <a href="#analiticas" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-muted hover:bg-surface-subtle/60 hover:text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">monitoring</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Analíticas</span>
+            </a>
+            <a href="../deliverability/Entregabilidad.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-muted hover:bg-surface-subtle/60 hover:text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified_user</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Entregabilidad</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="px-gutter-sm font-label text-label-sm text-on-surface-muted uppercase tracking-wider">Configuración</span>
+            <a href="../integrations/BuzonesIntegraciones.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-surface-subtle text-on-surface font-medium">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">mail</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Buzones</span>
+            </a>
+            <a href="../integrations/BuzonesIntegraciones.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-muted hover:bg-surface-subtle/60 hover:text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">extension</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Integraciones</span>
+            </a>
+            <a href="#ajustes" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-muted hover:bg-surface-subtle/60 hover:text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Ajustes</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="p-gutter-lg border-t border-outline flex items-center gap-gutter-sm">
+        <div class="w-8 h-8 rounded-full bg-surface-subtle border border-outline flex items-center justify-center">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">CS</span>
+        </div>
+        <div class="flex flex-col">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Cacique Software</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Operación comercial</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-20 bg-surface/85 backdrop-blur-md border-b border-outline px-gutter-xl py-gutter-lg flex items-center justify-between gap-gutter-lg">
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Buzones e integraciones</h1>
+      </header>
+
+      <main class="p-gutter-xl flex flex-col gap-gutter-xl max-w-7xl w-full mx-auto">
+        <!-- Integration Cards -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+          <article class="bg-surface border border-outline rounded-lg p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Motor Propio SMTP / Gmail ($0/mes)</h2>
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Sin costo mensual</span>
+                </span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+                Envía directo desde tu servidor Node.js usando Gmail OAuth 2.0, Zoho Mail Free, Brevo Free (300/día) o Resend Free (100/día), sin pagar Instantly.
+              </p>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted">Cola interna · Intervalos anti-ráfaga</span>
+            </div>
+            <button type="button" class="inline-flex items-center justify-center bg-primary text-on-primary px-gutter-lg py-gutter-sm rounded hover:opacity-90">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Configurar buzón SMTP / Gmail</span>
+            </button>
+          </article>
+
+          <article class="bg-surface border border-outline rounded-lg p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Instantly API v2 (Opcional)</h2>
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-subtle text-on-surface border border-outline">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Opcional · De pago</span>
+                </span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+                No es obligatorio. Puedes operar al 100% con el motor propio SMTP/Gmail gratuito y conectar Instantly solo si decides contratarlo más adelante.
+              </p>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted">Webhook: /api/webhooks/instantly</span>
+            </div>
+            <button type="button" class="inline-flex items-center justify-center bg-surface text-on-surface px-gutter-lg py-gutter-sm rounded border border-outline-strong hover:bg-surface-subtle">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Conectar API Key (opcional)</span>
+            </button>
+          </article>
+        </section>
+
+        <!-- Mailboxes Quota Config -->
+        <section class="bg-surface border border-outline rounded-lg p-gutter-xl flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Límites diarios por buzón</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+                Configura la cuota individual de cada buzón. El volumen total (50+ diarios) es escalable sin tope fijo en código.
+              </p>
+            </div>
+          </div>
+          <div class="overflow-x-auto border border-outline rounded">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-background border-b border-outline">
+                <tr>
+                  <th class="px-gutter-lg py-gutter-md"><span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase">Dirección</span></th>
+                  <th class="px-gutter-lg py-gutter-md"><span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase">Proveedor</span></th>
+                  <th class="px-gutter-lg py-gutter-md"><span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase">Estado</span></th>
+                  <th class="px-gutter-lg py-gutter-md"><span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase">Límite diario</span></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline">
+                <tr>
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">hola@cacique.example</span></td>
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Instantly</span></td>
+                  <td class="px-gutter-lg py-gutter-md"><span class="px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container"><span data-design-text-token="label-sm" class="font-label text-label-sm">Sin conectar</span></span></td>
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface tabular-nums">25 / día</span></td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">comercial@cacique.example</span></td>
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Google Workspace</span></td>
+                  <td class="px-gutter-lg py-gutter-md"><span class="px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container"><span data-design-text-token="label-sm" class="font-label text-label-sm">Sin conectar</span></span></td>
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface tabular-nums">25 / día</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>
